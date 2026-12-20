@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareSync AI | Healthcare Account</title>
+
+    <link rel="stylesheet" href="signup.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="top-progress">
+        <span id="progressBar"></span>
+    </div>
+
+    <main class="page-shell">
+
+        <section class="signup-card">
+
+            <!-- LEFT IMAGE PANEL -->
+
+            <aside class="hero-panel">
+
+                <div class="hero-top">
+
+                    <div class="eyebrow">
+                        <span class="dot"></span>
+                        A BETTER WAY TO CARE
+                    </div>
+
+                    <span class="sparkle">✳</span>
+
+                </div>
+
+
+                <div class="hero-copy">
+
+                    <p class="eyebrow hero-kicker">
+                        CARE THAT MOVES WITH YOU
+                    </p>
+
+                    <h1>
+                        Your health journey,<br>
+                        <em>connected.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        One intelligent healthcare companion for your
+                        appointments, medical reports, treatment and recovery.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-list">
+
+                    <div class="feature">
+
+                        <span class="feature-icon">✧</span>
+
+                        <div>
+                            <strong>Clarity, powered by AI</strong>
+                            <small>Understand your health reports</small>
+                        </div>
+
+                        <span class="chevron">›</span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span class="feature-icon">♧</span>
+
+                        <div>
+                            <strong>Care that connects</strong>
+                            <small>Consult with trusted doctors</small>
+                        </div>
+
+                        <span class="chevron">›</span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span class="feature-icon">⌁</span>
+
+                        <div>
+                            <strong>Progress, made personal</strong>
+                            <small>Track treatment and recovery</small>
+                        </div>
+
+                        <span class="chevron">›</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-bottom">
+
+                    <span>
+                        ♧ Healthcare that puts you in control.
+                    </span>
+
+                    <span>01 / 03</span>
+
+                </div>
+
+            </aside>
+
+
+            <!-- RIGHT FORM PANEL -->
+
+            <section class="form-panel">
+
+                <div class="form-inner">
+
+                    <div class="form-meta">
+
+                        <span class="eyebrow">
+                            <span class="dot"></span>
+                            A LITTLE BETTER, EVERY DAY
+                        </span>
+
+                        <span class="secure">
+                            ♢ Secure access
+                        </span>
+
+                    </div>
+
+
+                    <!-- STEP 1 : ACCOUNT TYPE -->
+
+                    <section class="step active" id="step1">
+
+                        <p class="step-label">
+                            STEP 01 OF 02
+                        </p>
+
+                        <h2>
+                            Care starts here<span class="teal-period">.</span>
+                        </h2>
+
+                        <p class="subheading">
+                            First, tell us how you'll use CareSync AI.
+                        </p>
+
+
+                        <div class="account-options">
+
+
+                            <!-- PATIENT ACCOUNT -->
+
+                            <button class="account-option selected"
+                                type="button"
+                                data-account="patient"
+                                aria-pressed="true">
+
+                                <span class="account-icon">♙</span>
+
+                                <span class="account-content">
+
+                                    <strong>Patient Account</strong>
+
+                                    <small>
+                                        For managing your personal care
+                                    </small>
+
+                                    <span class="benefits">
+
+                                        <span>✓ Book doctor appointments</span>
+
+                                        <span>✓ Understand medical reports</span>
+
+                                        <span>✓ Track treatment and recovery</span>
+
+                                        <span>✓ Manage medicines and records</span>
+
+                                    </span>
+
+                                </span>
+
+                                <span class="radio-check">✓</span>
+
+                            </button>
+
+
+                            <!-- DOCTOR ACCOUNT -->
+
+                            <button class="account-option"
+                                type="button"
+                                data-account="doctor"
+                                aria-pressed="false">
+
+                                <span class="account-icon">♧</span>
+
+                                <span class="account-content">
+
+                                    <strong>Doctor Account</strong>
+
+                                    <small>
+                                        For caring for your patients
+                                    </small>
+
+                                    <span class="benefits">
+
+                                        <span>✓ Manage patient consultations</span>
+
+                                        <span>✓ Review medical reports</span>
+
+                                        <span>✓ Create prescriptions and tests</span>
+
+                                        <span>✓ Monitor treatment progress</span>
+
+                                    </span>
+
+                                </span>
+
+                                <span class="radio-check"></span>
+
+                            </button>
+
+                        </div>
+
+
+                        <button class="primary-btn" id="continueBtn">
+                            Continue <span>→</span>
+                        </button>
+
+
+                        <p class="signin-prompt">
+                            Already have an account?
+                            <a href="#" class="signin-link">Sign in →</a>
+                        </p>
+
+                    </section>
+
+
+                    <!-- STEP 2 : REGISTRATION FORM -->
+
+                    <section class="step" id="step2">
+
+                        <button class="back-link" id="backBtn">
+                            ← Account type
+                        </button>
+
+
+                        <p class="step-label" id="step2Label">
+                            STEP 02 OF 02 · PATIENT ACCOUNT
+                        </p>
+
+
+                        <h2>
+                            Create your healthcare account<span class="teal-period">.</span>
+                        </h2>
+
+
+                        <p class="subheading">
+                            A smarter way to manage your health,
+                            from consultation to recovery.
+                        </p>
+
+
+                        <form id="signupForm" novalidate>
+
+                            <div class="field-grid">
+
+
+                                <!-- FULL NAME -->
+
+                                <label class="field">
+
+                                    <span>Full name</span>
+
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        placeholder="Your full name"
+                                        autocomplete="name"
+                                        required>
+
+                                    <small class="error"></small>
+
+                                </label>
+
+
+                                <!-- EMAIL -->
+
+                                <label class="field">
+
+                                    <span>Email address</span>
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                        required>
+
+                                    <small class="error"></small>
+
+                                </label>
+
+
+                                <!-- MOBILE -->
+
+                                <label class="field">
+
+                                    <span>Mobile number (+91)</span>
+
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        placeholder="9876543210"
+                                        maxlength="10"
+                                        inputmode="numeric"
+                                        required>
+
+                                    <small class="error"></small>
+
+                                </label>
+
+
+                                <!-- DOB -->
+
+                                <label class="field">
+
+                                    <span>Date of birth</span>
+
+                                    <input
+                                        type="date"
+                                        name="dob"
+                                        required>
+
+                                    <small class="error"></small>
+
+                                </label>
+
+
+                                <!-- PASSWORD -->
+
+                                <label class="field">
+
+                                    <span>Password</span>
+
+                                    <span class="password-wrap">
+
+                                        <input
+                                            type="password"
+                                            name="password"
+                                            placeholder="Enter your password"
+                                            minlength="8"
+                                            required>
+
+                                        <button
+                                            class="toggle-password"
+                                            type="button"
+                                            aria-label="Show password">
+                                            ◎
+                                        </button>
+
+                                    </span>
+
+                                    <small class="error"></small>
+
+                                </label>
+
+
+                                <!-- CONFIRM PASSWORD -->
+
+                                <label class="field">
+
+                                    <span>Confirm password</span>
+
+                                    <span class="password-wrap">
+
+                                        <input
+                                            type="password"
+                                            name="confirmPassword"
+                                            placeholder="Enter your password"
+                                            required>
+
+                                        <button
+                                            class="toggle-password"
+                                            type="button"
+                                            aria-label="Show password">
+                                            ◎
+                                        </button>
+
+                                    </span>
+
+                                    <small class="error"></small>
+
+                                </label>
+
+
+                            </div>
+
+
+                            <div class="password-hint">
+
+                                <span class="strength-bars">
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </span>
+
+                                Use 8+ characters with a mix of letters,
+                                numbers and symbols
+
+                            </div>
+
+
+                            <!-- TERMS -->
+
+                            <label class="terms">
+
+                                <input
+                                    type="checkbox"
+                                    name="terms"
+                                    required>
+
+                                <span>
+                                    I agree to the
+                                    <a href="#">Terms of Service</a>
+                                    and
+                                    <a href="#">Privacy Policy</a>.
+                                </span>
+
+                            </label>
+
+                            <small class="error" id="termsError"></small>
+
+
+                            <button
+                                type="submit"
+                                class="primary-btn create-btn">
+
+                                Create Account <span>→</span>
+
+                            </button>
+
+                        </form>
+
+
+                        <p class="signin-prompt">
+                            Already have an account?
+                            <a href="#" class="signin-link">Sign in →</a>
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <span>
+                © 2025 CareSync AI. All rights reserved.
+            </span>
+
+            <span>
+                Thoughtfully designed for better care ✳
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="signup.js"></script>
+
+</body>
+</html>
