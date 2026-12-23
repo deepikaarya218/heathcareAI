@@ -231,14 +231,11 @@ form.addEventListener("submit", async event => {
 
         form.reset();
 
-        alert(result.message || "Account created successfully!");
+        sessionStorage.setItem("signupEmail", result.email);
 
-        if (result.user.role === "patient") {
-            window.location.href = "/patient-dashboard.html";
-        } else {
-            window.location.href = "/doctor-dashboard.html";
-        }
+        alert(result.message || "OTP sent successfully!");
 
+        window.location.href = "verify-email.html";
     } catch (error) {
         alert(error.message || "Something went wrong. Please try again.");
     } finally {

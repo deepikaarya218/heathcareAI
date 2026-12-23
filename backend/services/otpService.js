@@ -1,4 +1,3 @@
-
 const nodemailer = require("nodemailer");
 const crypto = require("crypto");
 
@@ -15,17 +14,33 @@ const generateOTP = () => {
     return crypto.randomInt(100000, 1000000).toString();
 };
 
-// Send OTP through email
-const sendOTP = async (email, otp) => {
+// Send OTP for signup or password reset
+const sendOTP = async (email, otp, purpose = "password-reset") => {
+    const isSignup = purpose === "signup";
+
     await transporter.sendMail({
         from: `"HealthMate" <${process.env.EMAIL_USER}>`,
         to: email,
-        subject: "HealthMate - Password Reset OTP",
+
+        subject: isSignup
+            ? "HealthMate - Verify Your Email"
+            : "HealthMate - Password Reset OTP",
+
         html: `
-            <h2>Password Reset Request</h2>
-            <p>Your OTP for resetting your HealthMate password is:</p>
+            <h2>
+                ${isSignup ? "Email Verification" : "Password Reset Request"}
+            </h2>
+
+            <p>
+                ${isSignup
+                    ? "Your signup verification OTP is:"
+                    : "Your password reset OTP is:"}
+            </p>
+
             <h1>${otp}</h1>
+
             <p>This OTP is valid for 5 minutes.</p>
+            <p>Please do not share this OTP with anyone.</p>
             <p>If you did not request this, please ignore this email.</p>
         `
     });

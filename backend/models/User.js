@@ -66,7 +66,20 @@ const userSchema = new mongoose.Schema(
         otpExpiry: {
             type: Date,
             default: null
-        }
+        }, 
+        emailVerified: {
+            type: Boolean
+        },
+
+        signupOTP: {
+            type: String,
+            default: null
+        },
+
+        signupOTPExpiry: {
+            type: Date,
+            default: null
+        },
     },
     {
         timestamps: true

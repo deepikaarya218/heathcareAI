@@ -113,7 +113,7 @@ exports.signup = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 12);
-
+        const otp = generateOTP();
         const user = await User.create({
             name: cleanName,
             email: cleanEmail,
@@ -123,17 +123,132 @@ exports.signup = async (req, res) => {
             role,
             termsAccepted: true,
             doctorVerificationStatus:
-                role === "doctor" ? "pending" : "not_applicable"
+                role === "doctor" ? "pending" : "not_applicable",
+             emailVerified: false,
+            signupOTP: hashOTP(otp),
+            signupOTPExpiry: new Date(Date.now() + 5 * 60 * 1000)
         });
 
+        try {
+            await sendOTP(user.email, otp, "signup");
+        } catch (emailError) {
+            await User.findByIdAndDelete(user._id);
+
+            console.error("Signup OTP Error:", emailError);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to send verification OTP"
+            });
+        }
+
+        return res.status(201).json({
+            success: true,
+            message: "OTP sent. Please verify your email.",
+            email: user.email
+        });
+
+    //     const token = createToken(user._id);
+
+    //     res.cookie("token", token, cookieOptions);
+
+    //     return res.status(201).json({
+    //         success: true,
+    //         message: "Registration successful",
+    //         token,
+    //         user: {
+    //             id: user._id,
+    //             name: user.name,
+    //             email: user.email,
+    //             phone: user.phone,
+    //             role: user.role
+    //         }
+    //     });
+
+    } catch (error) {
+        console.error("Signup Error:", error);
+
+        return res.status(500).json({
+            message: "Server error during registration"
+        });
+    }
+};
+
+
+// VERIFY SIGNUP OTP
+exports.verifySignupOTP = async (req, res) => {
+    try {
+        const { email, otp } = req.body;
+
+        const cleanEmail = typeof email === "string"
+            ? email.trim().toLowerCase()
+            : "";
+
+        const cleanOTP = String(otp || "").trim();
+
+        if (!cleanEmail || !cleanOTP) {
+            return res.status(400).json({
+                message: "Email and OTP are required"
+            });
+        }
+
+        const user = await User.findOne({
+            email: cleanEmail
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        if (user.emailVerified === true) {
+            return res.status(400).json({
+                message: "Email already verified"
+            });
+        }
+
+        if (!user.signupOTP || !user.signupOTPExpiry) {
+            return res.status(400).json({
+                message: "Invalid or expired OTP"
+            });
+        }
+
+        if (user.signupOTPExpiry < new Date()) {
+            user.signupOTP = null;
+            user.signupOTPExpiry = null;
+
+            await user.save();
+
+            return res.status(400).json({
+                message: "OTP has expired"
+            });
+        }
+
+        if (hashOTP(cleanOTP) !== user.signupOTP) {
+            return res.status(400).json({
+                message: "Invalid OTP"
+            });
+        }
+
+        // Verify email
+        user.emailVerified = true;
+        user.signupOTP = null;
+        user.signupOTPExpiry = null;
+
+        await user.save();
+
+        // Generate login token only after verification
         const token = createToken(user._id);
 
         res.cookie("token", token, cookieOptions);
 
-        return res.status(201).json({
+        return res.status(200).json({
             success: true,
-            message: "Registration successful",
+            message: "Email verified. Registration successful",
+
             token,
+
             user: {
                 id: user._id,
                 name: user.name,
@@ -144,10 +259,10 @@ exports.signup = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Signup Error:", error);
+        console.error("Signup OTP Verification Error:", error);
 
         return res.status(500).json({
-            message: "Server error during registration"
+            message: "Server error while verifying signup OTP"
         });
     }
 };

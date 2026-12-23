@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email | CareSync AI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #eef8f7;
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            width: min(420px, 92vw);
+            padding: 36px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px #123c431a;
+            text-align: center;
+        }
+        h1 { color: #145b60; }
+        p { color: #52656b; line-height: 1.5; }
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 24px;
+            letter-spacing: 10px;
+            text-align: center;
+            border: 1px solid #a9c7c9;
+            border-radius: 10px;
+        }
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+            background: #087f83;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Verify your email</h1>
+        <p>Enter the 6-digit code sent to your email.</p>
+
+        <form id="verifyForm">
+            <input
+                type="text"
+                id="otp"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                required
+                aria-label="Six-digit OTP"
+                placeholder="000000"
+            >
+            <button type="submit">Verify Email</button>
+        </form>
+
+        <p id="message" aria-live="polite"></p>
+    </main>
+    <script src="verify-email.js"></script>
+</body>
+</html>

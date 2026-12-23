@@ -3,6 +3,7 @@ const router = express.Router();
 
 const {
     signup,
+    verifySignupOTP,
     login,
     logout,
     getMe,
@@ -14,7 +15,8 @@ const {
 const authMiddleware = require("../middleware/authMiddleware");
 
 // Signup
-router.post("/register", signup);
+router.post("/signup", signup);
+router.post("/verify-signup-otp", verifySignupOTP);
 
 // Login
 router.post("/login", login);
