@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare AI - Forgot Password</title>
+<link rel="stylesheet" href="css/forget.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        ♥ Healthcare AI
+        <span>Your Health, Our Priority</span>
+    </div>
+
+    <!-- STEP 1: EMAIL -->
+    <div class="screen active" id="emailScreen">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <path d="M50 8 L85 25 V50 C85 72 68 87 50 95 C32 87 15 72 15 50 V25 Z"
+                fill="#e0f5f2" stroke="#009b91" stroke-width="3"/>
+                <rect x="36" y="43" width="28" height="24" rx="5" fill="#009b91"/>
+                <path d="M41 43 V35 A9 9 0 0 1 59 35 V43"
+                fill="none" stroke="#009b91" stroke-width="4"/>
+                <circle cx="50" cy="54" r="3" fill="white"/>
+            </svg>
+        </div>
+
+        <h2>Forgot Password?</h2>
+
+        <p>
+            Enter your registered email address
+            and we'll send you an OTP.
+        </p>
+
+        <form id="emailForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+            </div>
+
+            <button type="submit">Send OTP</button>
+        </form>
+
+        <a href="login.html" class="link">← Back to Login</a>
+        <div class="message" id="emailMessage"></div>
+
+    </div>
+
+
+    <!-- STEP 2: OTP -->
+    <div class="screen" id="otpScreen">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <rect x="12" y="25" width="76" height="52" rx="8"
+                fill="#e0f5f2" stroke="#009b91" stroke-width="3"/>
+                <path d="M15 30 L50 57 L85 30"
+                fill="none" stroke="#009b91" stroke-width="3"/>
+                <circle cx="73" cy="72" r="17" fill="#009b91"/>
+                <path d="M65 72 L71 78 L82 66"
+                fill="none" stroke="white" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <h2>Verify OTP</h2>
+
+        <p>
+            Enter the 6-digit OTP sent to your email address.
+        </p>
+
+        <form id="otpForm">
+            <div class="otp-inputs">
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+            </div>
+
+            <button type="submit">Verify OTP</button>
+        </form>
+
+        <a class="link" onclick="resendOTP()">Resend OTP</a>
+        <div class="message" id="otpMessage"></div>
+
+    </div>
+
+
+    <!-- STEP 3: NEW PASSWORD -->
+    <div class="screen" id="passwordScreen">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <rect x="25" y="43" width="50" height="42" rx="7"
+                fill="#e0f5f2" stroke="#009b91" stroke-width="3"/>
+                <path d="M35 43 V30 A15 15 0 0 1 65 30 V43"
+                fill="none" stroke="#009b91" stroke-width="5"/>
+                <circle cx="50" cy="60" r="5" fill="#009b91"/>
+                <path d="M50 65 V73" stroke="#009b91" stroke-width="4"/>
+            </svg>
+        </div>
+
+        <h2>Set New Password</h2>
+
+        <p>Enter your new password below.</p>
+
+        <form id="passwordForm">
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassword"
+                placeholder="Enter new password" required minlength="8">
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                placeholder="Confirm new password" required minlength="8">
+            </div>
+
+            <button type="submit">Reset Password</button>
+
+        </form>
+
+        <div class="message" id="passwordMessage"></div>
+
+    </div>
+
+
+    <!-- STEP 4: SUCCESS -->
+    <div class="screen" id="successScreen">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <circle cx="50" cy="50" r="40" fill="#e0f5f2"/>
+                <circle cx="50" cy="50" r="30" fill="#009b91"/>
+                <path d="M33 50 L45 62 L68 38"
+                fill="none" stroke="white" stroke-width="6"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <h2>Password Reset Successful!</h2>
+
+        <p>
+            Your password has been updated successfully.
+            You can now login with your new password.
+        </p>
+
+        <button onclick="location.href='login.html'">
+            Go to Login
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+}
+
+
+// STEP 1: EMAIL
+
+document.getElementById("emailForm").addEventListener("submit",
+function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+
+    // Connect forgot-password API here
+
+    showScreen("otpScreen");
+
+});
+
+
+// OTP INPUT MOVEMENT
+
+const otpInputs = document.querySelectorAll(".otp-inputs input");
+
+otpInputs.forEach((input, index) => {
+
+    input.addEventListener("input", function() {
+
+        this.value = this.value.replace(/\D/g, "");
+
+        if (this.value && index < 5) {
+            otpInputs[index + 1].focus();
+        }
+
+    });
+
+    input.addEventListener("keydown", function(e) {
+
+        if (e.key === "Backspace" && !this.value && index > 0) {
+            otpInputs[index - 1].focus();
+        }
+
+    });
+
+});
+
+
+// STEP 2: VERIFY OTP
+
+document.getElementById("otpForm").addEventListener("submit",
+function(e) {
+
+    e.preventDefault();
+
+    const otp = Array.from(otpInputs)
+        .map(input => input.value)
+        .join("");
+
+    if (otp.length !== 6) {
+        document.getElementById("otpMessage").innerText =
+        "Please enter complete OTP.";
+        return;
+    }
+
+    // Connect verify-otp API here
+
+    showScreen("passwordScreen");
+
+});
+
+
+// RESEND OTP
+
+function resendOTP() {
+
+    // Connect resend OTP API here
+
+    document.getElementById("otpMessage").innerText =
+    "OTP resend request submitted.";
+
+}
+
+
+// STEP 3: RESET PASSWORD
+
+document.getElementById("passwordForm").addEventListener("submit",
+function(e) {
+
+    e.preventDefault();
+
+    const password = document.getElementById("newPassword").value;
+
+    const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("passwordMessage");
+
+    if (password.length < 8) {
+
+        message.innerText =
+        "Password must contain at least 8 characters.";
+
+        return;
+    }
+
+    if (password !== confirmPassword) {
+
+        message.innerText = "Passwords do not match.";
+
+        return;
+    }
+
+    // Connect reset-password API here
+
+    showScreen("successScreen");
+
+});
+
+</script>
+
+</body>
+</html>

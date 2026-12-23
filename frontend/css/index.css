@@ -1,0 +1,160 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* LEFT LOGIN SECTION */
+.login-section {
+    width: 48%;
+    min-height: 100vh;
+    padding: 55px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #087f70;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: #777;
+    margin-bottom: 55px;
+}
+
+h1 {
+    font-size: 36px;
+    color: #17232b;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #78838b;
+    margin-bottom: 45px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #34404a;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #d5dada;
+    border-radius: 13px;
+    margin-bottom: 28px;
+    font-size: 15px;
+}
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.remember a {
+    color: #087f70;
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #008b7b, #009c88);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.or {
+    text-align: center;
+    margin: 27px 0;
+    color: #999;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d5dada;
+    background: white;
+    border-radius: 13px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 45px;
+    color: #777;
+}
+
+.signup a {
+    color: #087f70;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* RIGHT IMAGE SECTION */
+.right-section {
+    width: 52%;
+    height: 100vh;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    background: none;
+    display: flex;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 800px) {
+    body {
+        flex-direction: column;
+    }
+
+    .login-section {
+        width: 100%;
+        min-height: 100vh;
+        padding: 35px 7%;
+    }
+
+    .right-section {
+        width: 100%;
+        height: 450px;
+        order: 2;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
