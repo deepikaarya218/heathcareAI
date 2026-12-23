@@ -6,7 +6,9 @@ const userSchema = new mongoose.Schema(
         name: {
             type: String,
             required: true,
-            trim: true
+            trim: true,
+            minlength: 2,
+            maxlength: 80
         },
 
         email: {
@@ -17,9 +19,43 @@ const userSchema = new mongoose.Schema(
             trim: true
         },
 
+        phone: {
+            type: String,
+            required: true,
+            unique: true,
+            trim: true
+        },
+
+        dob: {
+            type: Date,
+            required: true
+        },
+
         password: {
             type: String,
+            required: true,
+            select: false
+        },
+
+        role: {
+            type: String,
+            enum: ["patient", "doctor"],
             required: true
+        },
+
+        doctorVerificationStatus: {
+            type: String,
+            enum: ["not_applicable", "pending", "verified", "rejected"],
+            default: "not_applicable"
+        },
+
+        termsAccepted: {
+            type: Boolean,
+            required: true,
+            validate: {
+                validator: value => value === true,
+                message: "Terms must be accepted"
+            }
         },
 
         resetOTP: {
@@ -32,7 +68,9 @@ const userSchema = new mongoose.Schema(
             default: null
         }
     },
-    { timestamps: true }
+    {
+        timestamps: true
+    }
 );
 
 module.exports = mongoose.model("User", userSchema);

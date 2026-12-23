@@ -1,4 +1,3 @@
-
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -9,61 +8,152 @@ const {
     hashOTP
 } = require("../services/otpService");
 
-// 1. REGISTER USER
-exports.registerUser = async (req, res) => {
-    try {
-        const { name, email, password } = req.body;
+// Generate JWT
+const createToken = (userId) => {
+    return jwt.sign(
+        { id: userId },
+        process.env.JWT_SECRET,
+        { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
+    );
+};
 
-        if (!name || !email || !password) {
+// Cookie options
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+};
+
+// SIGNUP
+exports.signup = async (req, res) => {
+    try {
+        const {
+            name, email, phone, dob,
+            password, confirmPassword, role, terms
+        } = req.body;
+
+        if (!name || !email || !phone || !dob ||
+            !password || !confirmPassword || !role) {
             return res.status(400).json({
                 message: "All fields are required"
             });
         }
 
-        if (password.length < 6) {
+        if (!["patient", "doctor"].includes(role)) {
+            return res.status(400).json({ message: "Invalid role" });
+        }
+
+        if (terms !== true) {
             return res.status(400).json({
-                message: "Password must be at least 6 characters"
+                message: "Please accept terms and conditions"
+            });
+        }
+
+        const cleanName = name.trim();
+        const cleanEmail = email.trim().toLowerCase();
+        const cleanPhone = phone.trim();
+
+        if (cleanName.length < 2 || cleanName.length > 80) {
+            return res.status(400).json({
+                message: "Name must be between 2 and 80 characters"
+            });
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(cleanEmail)) {
+            return res.status(400).json({
+                message: "Invalid email address"
+            });
+        }
+
+        if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+            return res.status(400).json({
+                message: "Enter a valid 10-digit phone number"
+            });
+        }
+
+        const birthDate = new Date(dob);
+
+        if (isNaN(birthDate.getTime()) || birthDate > new Date()) {
+            return res.status(400).json({
+                message: "Enter a valid date of birth"
+            });
+        }
+
+        if (password !== confirmPassword) {
+            return res.status(400).json({
+                message: "Passwords do not match"
+            });
+        }
+
+        if (
+            password.length < 8 ||
+            !/[A-Za-z]/.test(password) ||
+            !/[0-9]/.test(password) ||
+            !/[^A-Za-z0-9]/.test(password)
+        ) {
+            return res.status(400).json({
+                message: "Password must contain 8 characters, a letter, a number and a special character"
             });
         }
 
         const existingUser = await User.findOne({
-            email: email.toLowerCase().trim()
+            $or: [
+                { email: cleanEmail },
+                { phone: cleanPhone }
+            ]
         });
 
         if (existingUser) {
             return res.status(409).json({
-                message: "User already exists"
+                message: "Email or phone number already registered"
             });
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
+        const hashedPassword = await bcrypt.hash(password, 12);
 
         const user = await User.create({
-            name,
-            email: email.toLowerCase().trim(),
-            password: hashedPassword
+            name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            dob: birthDate,
+            password: hashedPassword,
+            role,
+            termsAccepted: true,
+            doctorVerificationStatus:
+                role === "doctor" ? "pending" : "not_applicable"
         });
 
-        res.status(201).json({
+        const token = createToken(user._id);
+
+        res.cookie("token", token, cookieOptions);
+
+        return res.status(201).json({
+            success: true,
             message: "Registration successful",
+            token,
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                phone: user.phone,
+                role: user.role
             }
         });
 
     } catch (error) {
-        res.status(500).json({
-            message: "Registration failed",
-            error: error.message
+        console.error("Signup Error:", error);
+
+        return res.status(500).json({
+            message: "Server error during registration"
         });
     }
 };
 
-
-// 2. LOGIN USER
-exports.loginUser = async (req, res) => {
+// LOGIN
+exports.login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -74,8 +164,8 @@ exports.loginUser = async (req, res) => {
         }
 
         const user = await User.findOne({
-            email: email.toLowerCase().trim()
-        });
+            email: email.trim().toLowerCase()
+        }).select("+password");
 
         if (!user) {
             return res.status(401).json({
@@ -83,10 +173,7 @@ exports.loginUser = async (req, res) => {
             });
         }
 
-        const isMatch = await bcrypt.compare(
-            password,
-            user.password
-        );
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(401).json({
@@ -94,32 +181,75 @@ exports.loginUser = async (req, res) => {
             });
         }
 
-        const token = jwt.sign(
-            { id: user._id },
-            process.env.JWT_SECRET,
-            { expiresIn: "1d" }
-        );
+        const token = createToken(user._id);
 
-        res.status(200).json({
+        res.cookie("token", token, cookieOptions);
+
+        return res.status(200).json({
+            success: true,
             message: "Login successful",
             token,
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                phone: user.phone,
+                role: user.role
             }
         });
 
     } catch (error) {
-        res.status(500).json({
-            message: "Login failed",
-            error: error.message
+        console.error("Login Error:", error);
+
+        return res.status(500).json({
+            message: "Server error during login"
         });
     }
 };
 
+// LOGOUT
+exports.logout = (req, res) => {
+    res.clearCookie("token", cookieOptions);
 
-// 3. FORGOT PASSWORD - SEND OTP
+    return res.status(200).json({
+        success: true,
+        message: "Logged out successfully"
+    });
+};
+
+// GET LOGGED-IN USER
+exports.getMe = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                role: user.role,
+                doctorVerificationStatus: user.doctorVerificationStatus
+            }
+        });
+
+    } catch (error) {
+        console.error("Get User Error:", error);
+
+        return res.status(500).json({
+            message: "Server error"
+        });
+    }
+};
+
+// FORGOT PASSWORD
 exports.forgotPassword = async (req, res) => {
     try {
         const { email } = req.body;
@@ -131,12 +261,12 @@ exports.forgotPassword = async (req, res) => {
         }
 
         const user = await User.findOne({
-            email: email.toLowerCase().trim()
+            email: email.trim().toLowerCase()
         });
 
         if (!user) {
             return res.status(200).json({
-                message: "If the account exists, an OTP will be sent."
+                message: "If this email is registered, an OTP will be sent"
             });
         }
 
@@ -156,20 +286,21 @@ exports.forgotPassword = async (req, res) => {
             throw emailError;
         }
 
-        res.status(200).json({
-            message: "If the account exists, an OTP will be sent."
+        return res.status(200).json({
+            success: true,
+            message: "OTP sent to your email"
         });
 
     } catch (error) {
-        res.status(500).json({
-            message: "Unable to process request",
-            error: error.message
+        console.error("Forgot Password Error:", error);
+
+        return res.status(500).json({
+            message: "Unable to send OTP"
         });
     }
 };
 
-
-// 4. VERIFY OTP
+// VERIFY OTP
 exports.verifyOTP = async (req, res) => {
     try {
         const { email, otp } = req.body;
@@ -181,7 +312,7 @@ exports.verifyOTP = async (req, res) => {
         }
 
         const user = await User.findOne({
-            email: email.toLowerCase().trim()
+            email: email.trim().toLowerCase()
         });
 
         if (!user || !user.resetOTP || !user.otpExpiry) {
@@ -211,29 +342,37 @@ exports.verifyOTP = async (req, res) => {
         await user.save();
 
         const resetToken = jwt.sign(
-            { id: user._id, purpose: "password-reset" },
+            {
+                id: user._id,
+                purpose: "password-reset"
+            },
             process.env.JWT_SECRET,
             { expiresIn: "10m" }
         );
 
-        res.status(200).json({
+        return res.status(200).json({
+            success: true,
             message: "OTP verified successfully",
             resetToken
         });
 
     } catch (error) {
-        res.status(500).json({
-            message: "OTP verification failed",
-            error: error.message
+        console.error("Verify OTP Error:", error);
+
+        return res.status(500).json({
+            message: "Server error while verifying OTP"
         });
     }
 };
 
-
-// 5. RESET PASSWORD
+// RESET PASSWORD
 exports.resetPassword = async (req, res) => {
     try {
-        const { resetToken, newPassword, confirmPassword } = req.body;
+        const {
+            resetToken,
+            newPassword,
+            confirmPassword
+        } = req.body;
 
         if (!resetToken || !newPassword || !confirmPassword) {
             return res.status(400).json({
@@ -247,9 +386,14 @@ exports.resetPassword = async (req, res) => {
             });
         }
 
-        if (newPassword.length < 6) {
+        if (
+            newPassword.length < 8 ||
+            !/[A-Za-z]/.test(newPassword) ||
+            !/[0-9]/.test(newPassword) ||
+            !/[^A-Za-z0-9]/.test(newPassword)
+        ) {
             return res.status(400).json({
-                message: "Password must be at least 6 characters"
+                message: "Password must contain 8 characters, a letter, a number and a special character"
             });
         }
 
@@ -272,17 +416,24 @@ exports.resetPassword = async (req, res) => {
             });
         }
 
-        user.password = await bcrypt.hash(newPassword, 10);
+        user.password = await bcrypt.hash(newPassword, 12);
 
         await user.save();
 
-        res.status(200).json({
+        return res.status(200).json({
+            success: true,
             message: "Password reset successful"
         });
 
     } catch (error) {
-        res.status(401).json({
+        console.error("Reset Password Error:", error);
+
+        return res.status(400).json({
             message: "Invalid or expired reset token"
         });
     }
 };
+
+// Backward compatibility
+exports.registerUser = exports.signup;
+exports.loginUser = exports.login;
