@@ -1,77 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HealthMate - Login</title>
-<link rel="stylesheet" href="css/index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <title>HealthMate - Login</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+
 
 </head>
 
 <body>
 
-<!-- LOGIN SECTION -->
+    <!-- LEFT LOGIN SECTION -->
 
-<div class="login-section">
+    <div class="login-section">
 
-    <div class="logo">✚ HealthMate</div>
-    <div class="tagline">Your Health, Better Understood.</div>
+        <!-- Logo -->
+        <div class="logo">✚ HealthMate</div>
 
-    <h1>Welcome back</h1>
-    <p class="subtitle">
-        Sign in to continue to your health dashboard.
-    </p>
-
-    <form id="loginForm">
-        <label>Email address</label>
-        <input type="email" placeholder="name@example.com" required>
-
-        <label>Password</label>
-        <input type="password" placeholder="Enter your password" required>
-
-        <div class="remember">
-            <span>
-                <input type="checkbox" checked
-                style="width:auto; margin:0;">
-                Remember me
-            </span>
-
-            <a href="forget.html">Forgot password?</a>
+        <div class="tagline">
+            Your Health, Better Understood.
         </div>
 
-        <button type="submit" class="login-btn">
-            Log in
-        </button>
-    </form>
+        <h1>Welcome back</h1>
 
-    <div class="or">OR</div>
+        <p class="subtitle">
+            Sign in to continue to your health dashboard.
+        </p>
 
-   <button type="button" class="google-btn">
-    <img src="https://www.google.com/favicon.ico" alt="Google">
-    <span>Continue with Google</span>
-</button>
 
-    <div class="signup">
-        New to HealthMate?
-        <a href="#">Create an account</a>
+        <!-- NORMAL LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <label>Email address</label>
+
+            <input
+                type="email"
+                placeholder="name@example.com"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                placeholder="Enter your password"
+                required
+            >
+
+
+            <!-- Remember Me + Forgot Password -->
+
+            <div class="remember">
+
+                <span>
+                    <input
+                        type="checkbox"
+                        checked
+                        style="width:auto; margin:0;"
+                    >
+                    Remember me
+                </span>
+
+                <a href="forget.html">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <!-- Login Button -->
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                Log in
+            </button>
+
+        </form>
+
+
+        <!-- OR DIVIDER -->
+
+        <div class="or">OR</div>
+
+
+        <!-- GOOGLE SIGN-IN CONFIGURATION -->
+        <div id="g_id_onload"
+            data-client_id="195758947030-s8fn3mrnf2soa0q304cs2u8kuciudd2n.apps.googleusercontent.com"
+            data-callback="handleGoogleCredentialResponse"
+            data-auto_prompt="false">
+        </div>
+
+        <div class="google-signin-wrapper">
+            <div class="g_id_signin"
+                data-type="standard"
+                data-theme="outline"
+                data-size="large"
+                data-text="continue_with"
+                data-shape="rectangular"
+                data-logo_alignment="left">
+            </div>
+        </div>
+       
+
+
+        <!-- SIGNUP LINK -->
+
+        <div class="signup">
+
+            New to HealthMate?
+
+            <a href="signup.html">
+                Create an account
+            </a>
+
+        </div>
+
     </div>
 
-</div>
 
-<!-- RIGHT SECTION: FIRST IMAGE IN PLACE OF GRAPH -->
 
-<div class="right-section">
+    <!-- RIGHT IMAGE SECTION -->
 
-    <img
-        src="../images/login.jpeg"
-        alt="Healthcare consultation"
-        class="hero-image"
-    >
+    <div class="right-section">
 
-    
+        <img
+            src="../images/login.jpeg"
+            alt="Healthcare consultation"
+            class="hero-image"
+        >
 
-</div>
+    </div>
+
+
+    <!-- LOGIN JAVASCRIPT -->
+
+    <script src="js/index.js" defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 </body>
+
 </html>

@@ -1,7 +1,8 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-
+const { OAuth2Client } = require("google-auth-library");
+const googleClient = new OAuth2Client();
 const {
     generateOTP,
     sendOTP,
@@ -321,7 +322,105 @@ exports.login = async (req, res) => {
         });
     }
 };
+// GOOGLE LOGIN
+exports.googleLogin = async (req, res) => {
+    try {
+        const { credential } = req.body;
 
+        if (!credential) {
+            return res.status(400).json({
+                success: false,
+                message: "Google credential is required"
+            });
+        }
+
+        if (!process.env.GOOGLE_CLIENT_ID) {
+            return res.status(500).json({
+                success: false,
+                message: "Google login is not configured"
+            });
+        }
+
+        // Verify Google ID token
+        const ticket = await googleClient.verifyIdToken({
+            idToken: credential,
+            audience: process.env.GOOGLE_CLIENT_ID
+        });
+
+        const payload = ticket.getPayload();
+
+        if (
+            !payload ||
+            !payload.email ||
+            payload.email_verified !== true
+        ) {
+            return res.status(401).json({
+                success: false,
+                message: "Google email verification failed"
+            });
+        }
+
+        const email = payload.email.toLowerCase();
+
+        // Allow verified Gmail or Google Workspace accounts
+        const trustedGoogleEmail =
+            email.endsWith("@gmail.com") ||
+            email.endsWith("@googlemail.com") ||
+            Boolean(payload.hd);
+
+        if (!trustedGoogleEmail) {
+            return res.status(403).json({
+                success: false,
+                message: "Please use a verified Gmail or Google Workspace account"
+            });
+        }
+
+        // Find existing HealthMate user
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "No HealthMate account found. Please sign up first."
+            });
+        }
+
+        // Google has verified the user's email
+        if (user.emailVerified !== true) {
+            user.emailVerified = true;
+            user.signupOTP = null;
+            user.signupOTPExpiry = null;
+
+            await user.save();
+        }
+
+        // Generate HealthMate JWT
+        const token = createToken(user._id);
+
+        res.cookie("token", token, cookieOptions);
+
+        return res.status(200).json({
+            success: true,
+            message: "Google login successful",
+            token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                role: user.role
+            }
+        });
+
+    } catch (error) {
+        console.error("Google Login Error:", error);
+
+        return res.status(401).json({
+            success: false,
+            message: "Google authentication failed"
+        });
+    }
+};
 // LOGOUT
 exports.logout = (req, res) => {
     res.clearCookie("token", cookieOptions);

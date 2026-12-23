@@ -5,6 +5,7 @@ const {
     signup,
     verifySignupOTP,
     login,
+    googleLogin,
     logout,
     getMe,
     forgotPassword,
@@ -20,7 +21,8 @@ router.post("/verify-signup-otp", verifySignupOTP);
 
 // Login
 router.post("/login", login);
-
+// Google Login
+router.post("/google", googleLogin);
 // Logout
 router.post("/logout", logout);
 

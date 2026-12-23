@@ -133,3 +133,114 @@ button:hover {
 .success {
     color: #16a34a;
 }
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: #64748b;
+    border: none;
+    cursor: pointer;
+}
+
+.password-wrapper .toggle-password:hover {
+    background: transparent;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px 25px;
+    }
+
+    .logo {
+        margin-bottom: 25px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .container {
+        width: 100%;
+        padding: 25px 20px;
+        border-radius: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+        margin-bottom: 25px;
+    }
+
+    .icon {
+        font-size: 55px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 13px;
+    }
+
+    input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .otp-inputs {
+        gap: 6px;
+    }
+
+    .otp-inputs input {
+        min-width: 0;
+        padding: 11px 2px;
+        font-size: 18px;
+    }
+}
+
+/* Very small mobile screens */
+@media screen and (max-width: 360px) {
+    .container {
+        padding: 22px 15px;
+    }
+
+    .otp-inputs {
+        gap: 4px;
+    }
+
+    .otp-inputs input {
+        padding: 10px 0;
+        font-size: 16px;
+    }
+}
